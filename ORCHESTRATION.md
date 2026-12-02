@@ -1,3 +1,16 @@
+> **Dec 2 2026 — Cookbooks (PDF sales). LIVE.** Published by hand to mth-site (f5d8c4f), NOT in `www/` here:
+> `cookbooks/` (index = shelf + "My cookbooks" downloads + coming-soon waitlists via `mth_waitlist` → tag `waitlist:book-*`;
+> `anti-cancer-diet.html` landing page; `thanks.html` return page; `cookbooks.css/js`), `media/cookbooks/anti-cancer/`,
+> cookbook card on `guide/cancer.html` (via `guide/build-guides.py`, `book=` per guide), a Cookbooks card on `account.html`,
+> and `login.html` now accepts `next=/cookbooks/...`.
+> Backend: `mth_enrollments_product_check` now also allows `^book-[a-z0-9-]{2,30}$`. `mth-checkout` v20 (source here) adds
+> product `book-cancer` ($19, returns to `cookbooks/thanks.html`). Purchases use the normal enrollment flow (mth-confirm /
+> webhook, guest accounts, CRM sync tag `mth-book-cancer-customer`). The PDF lives in the PRIVATE `course-files` bucket at
+> `book-cancer/The-Anti-Cancer-Diet.pdf`; owners download through a signed URL (policy "course members read their course files").
+> `claude-upload` v3 (not in this repo) can write `book-*/*.pdf` into `course-files` with a short-lived claude_upload_tokens token.
+> New book = add a product in mth-checkout + `MTH_BOOKS` in `cookbooks/cookbooks.js` + upload its PDF + a landing page.
+> Mark's own main admin account was given book-cancer (source admin) for testing.
+
 # Mark Talks Health — how Claude runs the growth system
 
 > **Nov 14 2026 (evening) — SEO pass, published by hand to mth-site (cc1b35f), NOT in `www/` here:** canonical + og:url + absolute og:image +

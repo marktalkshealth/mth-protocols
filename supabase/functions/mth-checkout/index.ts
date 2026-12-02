@@ -3,10 +3,13 @@
 // Returns { url } (full-page Stripe), { client_secret } (pop-up Stripe on our page), or { already: true } if they own it.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
-const PRODUCTS: Record<string, { name: string; cents: number; desc: string; sales: string }> = {
+const PRODUCTS: Record<string, { name: string; cents: number; desc: string; sales: string; back?: string; image?: string }> = {
   gut: { name: "The Gut Health Protocol", cents: 9700, desc: "Personalised healing app, 7-part course and ebooks. Lifetime access.", sales: "gut.html" },
   sugar: { name: "The Diabetes Protocol", cents: 9700, desc: "Personalised healing app, 7-part course and ebooks. Lifetime access.", sales: "diabetes.html" },
   glp1: { name: "The GLP-1 Weight Loss Protocol", cents: 9700, desc: "Personalised app, 7-part course and ebooks. Lifetime access.", sales: "glp1.html" },
+  total: { name: "The Total Body Healing System", cents: 19700, desc: "Mark's signature 7-step healing system: personalised whole-body healing app, full video course and ebooks. Lifetime access.", sales: "total.html" },
+  // Cookbooks (PDF). return_base is https://marktalkshealth.com/cookbooks/ ; they come back to thanks.html there.
+  "book-cancer": { name: "The Anti-Cancer Diet (PDF cookbook)", cents: 1900, desc: "44 high-protein recipes, a photo for every recipe, the study behind every chapter and a 7-day meal plan. Instant PDF download.", sales: "anti-cancer-diet", back: "thanks.html", image: "https://marktalkshealth.com/media/cookbooks/anti-cancer/cover.jpg" },
 };
 const OK_HOSTS = ["raw.githack.com", "marktalkshealth.github.io", "marktalkshealth.com", "www.marktalkshealth.com", "mth-site.pages.dev", "localhost", "127.0.0.1"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
@@ -61,6 +64,7 @@ Deno.serve(async (req) => {
     f.set("line_items[0][price_data][unit_amount]", String(P.cents));
     f.set("line_items[0][price_data][product_data][name]", P.name);
     f.set("line_items[0][price_data][product_data][description]", P.desc);
+    if (P.image) f.set("line_items[0][price_data][product_data][images][0]", P.image);
     f.set("metadata[product]", product);
     if (me) {
       f.set("client_reference_id", me.id);
@@ -70,7 +74,7 @@ Deno.serve(async (req) => {
       f.set("metadata[guest]", "1");   // Stripe asks for the email; the account is created from it after payment
     }
     f.set("allow_promotion_codes", "true");
-    const back = new URL("welcome.html", base).href + "?p=" + product + "&session_id={CHECKOUT_SESSION_ID}";
+    const back = new URL(P.back || "welcome.html", base).href + "?p=" + product + "&session_id={CHECKOUT_SESSION_ID}";
     const embedded = body.embedded === true;   // Stripe's form in a popup on our page instead of a redirect
     if (embedded) { f.set("ui_mode", "embedded"); f.set("return_url", back); }
     else { f.set("success_url", back); f.set("cancel_url", new URL(P.sales, base).href + "?checkout=cancelled#checkout"); }
