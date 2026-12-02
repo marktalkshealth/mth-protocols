@@ -3,6 +3,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { syncContact } from "./sync.ts";
 import { accountForEmail, checkoutEmail } from "./guest.ts";
+import { deliverBook } from "./deliver.ts";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
@@ -35,6 +36,7 @@ async function grant(s: Record<string, any>) {
   if (!r.ok && r.status !== 409) throw new Error("grant " + r.status + " " + (await r.text()));
   const email = String(s.customer_details?.email || s.customer_email || "").toLowerCase();
   if (email) { try { await syncContact({ email, name: s.customer_details?.name || null, event: "purchase", product, source: "stripe" }); } catch (_) { /* email service is best-effort */ } }
+  if (email && /^book-/.test(product)) { try { await deliverBook(product, email, s.id, s.customer_details?.name || null); } catch (e) { console.error("deliver", e); } }   // cookbook PDF email
   return { product: product as string, uid: uid as string, tokenHash };
 }
 

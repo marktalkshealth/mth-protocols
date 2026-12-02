@@ -4,6 +4,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { syncContact } from "./sync.ts";
 import { accountForEmail, checkoutEmail } from "./guest.ts";
+import { deliverBook } from "./deliver.ts";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -21,6 +22,7 @@ async function grant(s: Record<string, any>) {
   if (!r.ok && r.status !== 409) throw new Error("grant " + r.status + " " + (await r.text()));
   const email = String(s.customer_details?.email || s.customer_email || "").toLowerCase();
   if (email) { try { await syncContact({ email, name: s.customer_details?.name || null, event: "purchase", product, source: "stripe" }); } catch (_) { /* email service is best-effort */ } }
+  if (email && /^book-/.test(product)) { try { await deliverBook(product, email, s.id, s.customer_details?.name || null); } catch (e) { console.error("deliver", e); } }   // cookbook PDF email
 }
 // A full refund in Stripe closes access to that protocol (it can be given back in the admin).
 async function refund(ch: Record<string, any>) {
