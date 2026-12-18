@@ -11,6 +11,14 @@
 > New book = add a product in mth-checkout + `MTH_BOOKS` in `cookbooks/cookbooks.js` + upload its PDF + a landing page.
 > Mark's own main admin account was given book-cancer (source admin) for testing.
 
+> **Dec 17 2026 (night) — 3 cooking-channel cookbooks + free recipe pack. BUILT, NOT LIVE.** Branch `cookbooks-cooking-channel` here and in mth-site.
+> Books (source + PDFs in `cookbooks-src/`, rebuild with `python3 build.py`): book-protein (The High-Protein Dessert Book, 17 recipes),
+> book-fiber (Gut-Friendly Desserts, 16, gluten-free), book-comfort (Weight Loss Comfort Food, 14). Draft price $12 (was $19), needs Mark's OK.
+> Recipe photo slots are colour panels until Mark films the recipes (stills from his cooking videos go into build.py `recipe_page(photo=)`).
+> Free pack: guide/treats (mth-site) + `mth-guide` v5 source here (adds `treats`), keyword SQL in `supabase/pending/recipe_keyword.sql` (inactive).
+> To go live: merge mth-site branch; deploy mth-checkout, mth-confirm, mth-stripe-webhook, mth-guide from this branch; upload the 3 PDFs to
+> `course-files` at `book-*/…pdf`; Mark turns on the RECIPE keyword.
+
 # Mark Talks Health — how Claude runs the growth system
 
 > **Nov 14 2026 (evening) — SEO pass, published by hand to mth-site (cc1b35f), NOT in `www/` here:** canonical + og:url + absolute og:image +

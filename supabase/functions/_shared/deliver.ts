@@ -13,6 +13,9 @@ export const BOOKS: Record<string, { name: string; file: string; cover: string }
   "book-gut": { name: "The Gut Healing Diet", file: "book-gut/The-Gut-Healing-Diet.pdf", cover: "/media/cookbooks/gut/cover.jpg" },
   "book-heart": { name: "The Heart Healing Diet", file: "book-heart/The-Heart-Healing-Diet.pdf", cover: "/media/cookbooks/heart/cover.jpg" },
   "book-sugar": { name: "The Blood Sugar Diet", file: "book-sugar/The-Blood-Sugar-Diet.pdf", cover: "/media/cookbooks/sugar/cover.jpg" },
+  "book-protein": { name: "The High-Protein Dessert Book", file: "book-protein/The-High-Protein-Dessert-Book.pdf", cover: "/media/cookbooks/protein/cover.jpg" },
+  "book-fiber": { name: "Gut-Friendly Desserts", file: "book-fiber/Gut-Friendly-Desserts.pdf", cover: "/media/cookbooks/fiber/cover.jpg" },
+  "book-comfort": { name: "Weight Loss Comfort Food", file: "book-comfort/Weight-Loss-Comfort-Food.pdf", cover: "/media/cookbooks/comfort/cover.jpg" },
 };
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 

@@ -10,6 +10,13 @@ const PRODUCTS: Record<string, { name: string; cents: number; desc: string; sale
   total: { name: "The Total Body Healing System", cents: 19700, desc: "Mark's signature 7-step healing system: personalised whole-body healing app, full video course and ebooks. Lifetime access.", sales: "total.html" },
   // Cookbooks (PDF). return_base is https://marktalkshealth.com/cookbooks/ ; they come back to thanks.html there.
   "book-cancer": { name: "The Anti-Cancer Diet (PDF cookbook)", cents: 1900, desc: "44 high-protein recipes, a photo for every recipe, the study behind every chapter and a 7-day meal plan. Instant PDF download.", sales: "anti-cancer-diet", back: "thanks.html", image: "https://marktalkshealth.com/media/cookbooks/anti-cancer/cover.jpg" },
+  "book-heart": { name: "The Heart Disease Diet (PDF cookbook)", cents: 1900, desc: "44 high-protein recipes built on the foods heart research keeps pointing to, a photo for every recipe and a 7-day meal plan. Instant PDF download.", sales: "heart-disease-diet", back: "thanks.html", image: "https://marktalkshealth.com/media/cookbooks/heart/cover.jpg" },
+  "book-sugar": { name: "The Diabetes Diet (PDF cookbook)", cents: 1900, desc: "44 high-protein, low-spike recipes for steady blood sugar, a photo for every recipe and a 7-day meal plan. Instant PDF download.", sales: "diabetes-diet", back: "thanks.html", image: "https://marktalkshealth.com/media/cookbooks/sugar/cover.jpg" },
+  "book-gut": { name: "The Gut Healing Diet (PDF cookbook)", cents: 1900, desc: "44 high-protein recipes to feed your good bacteria, a photo for every recipe and a 7-day meal plan. Instant PDF download.", sales: "gut-healing-diet", back: "thanks.html", image: "https://marktalkshealth.com/media/cookbooks/gut/cover.jpg" },
+  "book-glp1": { name: "The GLP-1 High-Protein Diet (PDF cookbook)", cents: 1900, desc: "44 small, protein-packed recipes to protect your muscle, a photo for every recipe and a 7-day meal plan. Instant PDF download.", sales: "glp1-high-protein-diet", back: "thanks.html", image: "https://marktalkshealth.com/media/cookbooks/glp1/cover.jpg" },
+  "book-protein": { name: "The High-Protein Dessert Book (PDF cookbook)", cents: 1200, desc: "17 indulgent desserts with at least 15 g of protein per serving, with protein, fiber and calories on every recipe. Instant PDF download.", sales: "high-protein-desserts", back: "thanks.html", image: "https://marktalkshealth.com/media/cookbooks/protein/cover.jpg" },
+  "book-fiber": { name: "Gut-Friendly Desserts (PDF cookbook)", cents: 1200, desc: "16 gluten-free desserts with at least 5 g of fiber per serving, made with oats, beans, seeds and fruit. Instant PDF download.", sales: "gut-friendly-desserts", back: "thanks.html", image: "https://marktalkshealth.com/media/cookbooks/fiber/cover.jpg" },
+  "book-comfort": { name: "Weight Loss Comfort Food (PDF cookbook)", cents: 1200, desc: "14 burgers, wraps, pizzas and fries rebuilt high-protein and lighter, with protein, fiber and calories on every recipe. Instant PDF download.", sales: "weight-loss-comfort-food", back: "thanks.html", image: "https://marktalkshealth.com/media/cookbooks/comfort/cover.jpg" },
 };
 const OK_HOSTS = ["raw.githack.com", "marktalkshealth.github.io", "marktalkshealth.com", "www.marktalkshealth.com", "mth-site.pages.dev", "localhost", "127.0.0.1"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
@@ -91,3 +98,4 @@ Deno.serve(async (req) => {
     return json({ error: "server" }, 500);
   }
 });
+
