@@ -1,3 +1,10 @@
+> **Dec 18 2026 (afternoon) — 3 photo cookbooks on the preview. NOT LIVE.** Same branch. New products book-desserts (Over-the-Top Desserts, 44,
+> draft $19/was $29) and book-savory (Over-the-Top Comfort Food, 31, draft $19/was $29) in mth-checkout + all 3 deliver.ts; book-comfort now the
+> rebuilt 20-recipe gluten-free, cooking-spray Weight Loss Comfort Food (PDF replaced in cookbooks-src). Source + builder + page/media scripts in
+> `cookbooks-src/indulgent/` (build.py, web/gen_pages.py, web/media.py). mth-site: 2 new landing pages, new comfort page + media, shelf cards.
+> To go live, add to the list above: upload `book-desserts/Over-the-Top-Desserts.pdf` and `book-savory/Over-the-Top-Comfort-Food.pdf`
+> and the new `book-comfort/Weight-Loss-Comfort-Food.pdf` to `course-files`. 10 chapter-opener photos are still colour panels.
+
 > **Dec 2 2026 — Cookbooks (PDF sales). LIVE.** Published by hand to mth-site (f5d8c4f), NOT in `www/` here:
 > `cookbooks/` (index = shelf + "My cookbooks" downloads + coming-soon waitlists via `mth_waitlist` → tag `waitlist:book-*`;
 > `anti-cancer-diet.html` landing page; `thanks.html` return page; `cookbooks.css/js`), `media/cookbooks/anti-cancer/`,

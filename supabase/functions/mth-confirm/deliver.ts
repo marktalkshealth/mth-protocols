@@ -16,6 +16,8 @@ export const BOOKS: Record<string, { name: string; file: string; cover: string }
   "book-protein": { name: "The High-Protein Dessert Book", file: "book-protein/The-High-Protein-Dessert-Book.pdf", cover: "/media/cookbooks/protein/cover.jpg" },
   "book-fiber": { name: "Gut-Friendly Desserts", file: "book-fiber/Gut-Friendly-Desserts.pdf", cover: "/media/cookbooks/fiber/cover.jpg" },
   "book-comfort": { name: "Weight Loss Comfort Food", file: "book-comfort/Weight-Loss-Comfort-Food.pdf", cover: "/media/cookbooks/comfort/cover.jpg" },
+  "book-desserts": { name: "Over-the-Top Desserts", file: "book-desserts/Over-the-Top-Desserts.pdf", cover: "/media/cookbooks/over-desserts/cover.jpg" },
+  "book-savory": { name: "Over-the-Top Comfort Food", file: "book-savory/Over-the-Top-Comfort-Food.pdf", cover: "/media/cookbooks/over-comfort/cover.jpg" },
 };
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
