@@ -4,7 +4,7 @@ Photos go in photos/<key>/cover.jpg, ch1.jpg.., r01.jpg.. (any of jpg/png/webp).
 import os, re, sys, html, json, base64, glob
 B = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
-ORDER = ['cookies', 'pancakes', 'rolls', 'easy', 'cheesy']
+ORDER = ['cookies', 'pancakes', 'rolls', 'easy', 'cheesy', 'stuffed']
 BRAND = "Mark's Kitchen"; AUTHOR = 'Mark Walker'
 
 def parse(path):
@@ -166,7 +166,7 @@ def book_html(k):
         out.append('<section class="pg %s %s"><div class="safe">%s</div>%s%s</section>' % (side, cls, inner, run, folio))
     return '<!doctype html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (css, ''.join(out)), len(pages)
 
-FILES = {'cookies': 'The-Stuffed-Cookie-and-Brownie-Book', 'pancakes': 'Over-the-Top-Pancakes', 'rolls': 'Cinnamon-Rolls-and-Banana-Bread', 'easy': 'Easy-Viral-Treats', 'cheesy': 'Cheesy-Comfort-Food'}
+FILES = {'cookies': 'The-Stuffed-Cookie-and-Brownie-Book', 'pancakes': 'Over-the-Top-Pancakes', 'rolls': 'Cinnamon-Rolls-and-Banana-Bread', 'easy': 'Easy-Viral-Treats', 'cheesy': 'Cheesy-Comfort-Food', 'stuffed': 'Stuffed-Waffles-and-Panini'}
 
 if __name__ == '__main__':
     os.makedirs(os.path.join(B, 'out'), exist_ok=True)
