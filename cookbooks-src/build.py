@@ -87,14 +87,18 @@ def offers(exclude):
         out += f"<div class=offer><b>{E(o['title'])}</b><span>{E(o['sub'])}</span></div>"
     return out
 
+TREATS = dict(title='5 Viral Treats, Made Healthy', sub='The burger wrap and the desserts everyone is making right now, rebuilt with real protein and fiber.',
+  band="Free recipes from Mark's kitchen", back='These 5 come from my 3 cookbooks. Each one is an instant PDF download.', book=None)
+
 def book_html(b, recipes_only=None, lead=False):
+    L = lead if isinstance(lead, dict) else TREATS
     c, c2 = b['color'], shade(b['color'], .35)
     pages = []
     if lead:
         pages.append(f"""<div class='pg cover'><div class=eyebrow>Mark Talks Health &middot; Free Recipe Pack</div>
-<h1>5 Viral Treats, Made Healthy</h1><div class=rule></div>
-<p class=sub>The burger wrap and the desserts everyone is making right now, rebuilt with real protein and fiber.</p>
-<div class=band><span>Free recipes from Mark's kitchen</span></div><div class=by>Mark Walker</div></div>""")
+<h1>{E(L['title'])}</h1><div class=rule></div>
+<p class=sub>{E(L['sub'])}</p>
+<div class=band><span>{E(L['band'])}</span></div><div class=by>Mark Walker</div></div>""")
     else:
         pages.append(f"""<div class='pg cover'><div class=eyebrow>Mark Talks Health</div>
 <h1>{E(b['title'])}</h1><div class=rule></div><p class=sub>{E(b['sub'])}</p>
@@ -115,7 +119,7 @@ def book_html(b, recipes_only=None, lead=False):
         for r in rs:
             toc += f"<div class=row><span>{E(r['name'])}</span><i>{pn}</i></div>"; pn += 1
     pages.append(f"""<div class='pg toc'><div class=in><div class=eyebrow>Contents</div><h2 style='font-size:30pt;margin-top:.1in'>The Recipes</h2>{toc}</div>
-<div class=foot><span>{E(b['title'] if not lead else '5 Viral Treats, Made Healthy')}</span><span>{4 if not lead else 2}</span></div></div>""")
+<div class=foot><span>{E(b['title'] if not lead else L['title'])}</span><span>{4 if not lead else 2}</span></div></div>""")
     pn = 5 if not lead else 3
     for ch, rs in chs:
         if not lead:
@@ -126,8 +130,8 @@ def book_html(b, recipes_only=None, lead=False):
             pages.append(recipe_page(bk if lead else b, ch if not lead else bk['title'], r, pn)); pn += 1
     # back page
     if lead:
-        pages.append(f"""<div class='pg back'><div class=in><div class=eyebrow>Want more?</div><h2 style='font-size:30pt;margin:.1in 0'>The full cookbooks</h2><div class=rule></div>
-<p style='margin-bottom:.2in'>These 5 come from my 3 cookbooks. Each one is an instant PDF download.</p>{offers(None)}
+        pages.append(f"""<div class='pg back'><div class=in><div class=eyebrow>Want more?</div><h2 style='font-size:30pt;margin:.1in 0'>{'The full cookbooks' if not L['book'] else 'The full cookbook'}</h2><div class=rule></div>
+<p style='margin-bottom:.2in'>{E(L['back'])}</p>{offers(None) if not L['book'] else f"<div class=offer><b>{E(L['book']['title'])}</b><span>{E(L['book']['sub'])}</span></div>"}
 <div class=cta><b>marktalkshealth.com/cookbooks</b>Use your free recipes tonight, and grab the full book when you're ready.</div></div></div>""")
     else:
         pages.append(f"""<div class='pg back'><div class=in><div class=eyebrow>Keep cooking</div><h2 style='font-size:30pt;margin:.1in 0'>More from Mark's kitchen</h2><div class=rule></div>{offers(b)}
@@ -158,4 +162,17 @@ if __name__ == '__main__':
             for r in rs:
                 if r['name'] == nm: lr.append(dict(r, _book=bk))
     h = '/home/claude/cb/out/lead.html'; open(h, 'w').write(book_html(PROTEIN, recipes_only=lr, lead=True)); jobs.append((h, '/home/claude/cb/out/5-Viral-Treats-Made-Healthy.pdf'))
+    # Dec 18 2026: one free pack per dessert cookbook (5 recipes each, none repeated from the treats pack)
+    PACKS = [
+     ('protein-desserts', PROTEIN, dict(title='5 High-Protein Desserts', sub='Cheesecake, cookies, banana bread and ice cream, every one with at least 15 g of protein per serving.',
+       band='Free recipes from The High-Protein Dessert Book', back='These 5 come from The High-Protein Dessert Book. The full book has 17 desserts and is an instant PDF download.', book=PROTEIN),
+      ['No-Bake Strawberry Cheesecake Cups', 'Soft-Baked Chocolate Chip Protein Cookies', 'Protein Banana Bread', 'Peanut Butter Cup Protein Bars', 'Chocolate Peanut Butter Protein Ice Cream']),
+     ('gut-desserts', FIBER, dict(title='5 Desserts Your Gut Will Love', sub='Gluten-free blondies, cookie dough, candy bars, crumble and chia pudding, every one with at least 5 g of fiber per serving.',
+       band='Free recipes from Gut-Friendly Desserts', back='These 5 come from Gut-Friendly Desserts. The full book has 16 gluten-free desserts and is an instant PDF download.', book=FIBER),
+      ['Fudgy Chickpea Blondies', 'Chickpea Cookie Dough Bites', 'Stuffed Date Candy Bars', 'Baked Apple Crumble', 'Chocolate Chia Pudding']),
+    ]
+    for slug, bk, L, nms in PACKS:
+        rs = [dict(r, _book=bk) for nm in nms for ch, rr in bk['chapters'] for r in rr if r['name'] == nm]
+        assert len(rs) == 5, slug
+        h = f'/home/claude/cb/out/{slug}.html'; open(h, 'w').write(book_html(bk, recipes_only=rs, lead=L)); jobs.append((h, f'/home/claude/cb/out/{slug}.pdf'))
     asyncio.run(render(jobs)); print('ok')

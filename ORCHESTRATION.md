@@ -18,6 +18,9 @@
 > Free pack: guide/treats (mth-site) + `mth-guide` v5 source here (adds `treats`), keyword SQL in `supabase/pending/recipe_keyword.sql` (inactive).
 > To go live: merge mth-site branch; deploy mth-checkout, mth-confirm, mth-stripe-webhook, mth-guide from this branch; upload the 3 PDFs to
 > `course-files` at `book-*/…pdf`; Mark turns on the RECIPE keyword.
+> **Dec 18 2026:** 2 more free packs, one per dessert book: guide/protein-desserts (5 High-Protein Desserts -> book-protein, keyword PROTEIN)
+> and guide/gut-desserts (5 Desserts Your Gut Will Love -> book-fiber, keyword FIBER). Built by `build.py` (PACKS), added to `mth-guide` GUIDES,
+> keywords in `supabase/pending/dessert_keywords.sql` (inactive). Same branch, still not live.
 
 # Mark Talks Health — how Claude runs the growth system
 

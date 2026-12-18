@@ -18,7 +18,11 @@ const GUIDES: Record<string, { title: string; pdf: string; topic: string; quiz: 
   cancer: { title: "4 in 10 Cancers Are Linked to Things We Can Change", pdf: "/guides/cancer.pdf", topic: "cancer prevention", quiz: "cancer risk" },
   kidney: { title: "The Silent Kidney Crisis", pdf: "/guides/kidney.pdf", topic: "kidney", quiz: "kidney health" },
   treats: { title: "5 Viral Treats, Made Healthy", pdf: "/guides/treats.pdf", topic: "treats", quiz: "cravings" },
+  "protein-desserts": { title: "5 High-Protein Desserts", pdf: "/guides/protein-desserts.pdf", topic: "protein desserts", quiz: "protein" },
+  "gut-desserts": { title: "5 Desserts Your Gut Will Love", pdf: "/guides/gut-desserts.pdf", topic: "gut-friendly desserts", quiz: "gut and fiber" },
 };
+
+const PACKS = new Set(["treats", "protein-desserts", "gut-desserts"]); // recipe packs, not one-page guides
 
 function emailHtml(g: typeof GUIDES[string], slug: string, site: string, unsub: string) {
   const T = "#c0623f", INK = "#2b2724", MUT = "#6e6259", BG = "#f7f1e7", LINE = "#e7dccb";
@@ -30,7 +34,7 @@ function emailHtml(g: typeof GUIDES[string], slug: string, site: string, unsub: 
 <div style="font-family:Georgia,serif;font-size:20px">Mark Talks <span style="color:${T}">Health</span></div>
 <div style="font-size:11px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:${T};margin-top:24px">Your free guide</div>
 <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:32px;line-height:1.15;margin:8px 0 14px">${g.title}</h1>
-<p style="font-size:16px;line-height:1.55;margin:0 0 20px">Here it is. One page, the studies that matter most, and what to actually do about it.</p>
+<p style="font-size:16px;line-height:1.55;margin:0 0 20px">${PACKS.has(slug) ? "Here they are. 5 recipes with the protein, fiber and calories worked out for every one." : "Here it is. One page, the studies that matter most, and what to actually do about it."}</p>
 <p style="margin:0 0 26px"><a href="${pdf}" style="display:inline-block;background:${T};color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:15px 28px;border-radius:999px">Open your free PDF</a></p>
 <div style="padding:20px;background:#efe5d6;border-radius:14px">
 <p style="margin:0 0 6px;font-weight:bold;font-size:16px">Haven't done the quiz yet?</p>
