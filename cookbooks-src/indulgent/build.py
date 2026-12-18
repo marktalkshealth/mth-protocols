@@ -4,7 +4,7 @@ Photos go in photos/<key>/cover.jpg, ch1.jpg.., r01.jpg.. (any of jpg/png/webp).
 import os, re, sys, html, json, base64, glob
 B = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
-ORDER = ['cookies', 'pancakes', 'rolls', 'easy', 'cheesy', 'stuffed']
+ORDER = ['desserts', 'savory', 'light']
 BRAND = "Mark's Kitchen"; AUTHOR = 'Mark Walker'
 
 def parse(path):
@@ -26,6 +26,7 @@ def parse(path):
         elif k == 'S': r['steps'] = [x.strip() for x in v.split('||')]
         elif k == 'P': r['tip'] = v
         elif k == 'F': r['photo'] = v
+        elif k == 'N': r['n'] = v
         else: raise SystemExit('bad line: ' + line)
     b['welcome'] = b['welcome'].split('||')
     b['tips'] = [t.split('|') for t in b['tips'].split('||')]
@@ -76,6 +77,7 @@ EXTRA = """
 .cover .r{width:60px;height:3px;background:@C;margin:16px auto 14px}
 .cover .s{font-size:12pt;line-height:1.45;color:#333;max-width:5.3in;margin:0 auto}
 .cover .au{margin-top:16px;font-size:11pt;letter-spacing:.4em;text-transform:uppercase;font-weight:600;color:#1C1C1A}
+.cover .fade{position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,0) 100%)}
 .cover.noimg{background:linear-gradient(180deg,#fff 0%,#fff 46%,@L 46%,@L 100%)}
 .phph{background:@L;color:#fff}
 .phph span{color:#fff;opacity:.8}
@@ -94,7 +96,8 @@ EXTRA = """
 .more b{font-family:'Serif';font-weight:400;font-size:15pt;display:block;color:#1C1C1A}
 .more span{font-size:9.8pt;color:#555}
 ul.toc li.ch{border:0;padding-top:14px;font-family:'Serif';font-size:15pt;color:@C}
-ul.toc li.rc{font-size:9.6pt;padding:3.6px 0}
+ul.toc li.rc{font-size:9pt;padding:2.4px 0}
+ul.toc li.ch{padding-top:9px !important;font-size:13.5pt !important}
 .toc2{columns:2;column-gap:28px}
 .toc2 li{break-inside:avoid}
 """
@@ -117,7 +120,7 @@ def book_html(k):
     def even():
         if len(pages) % 2 == 0: page('<div class="orn">&#10070;</div>', 'filler')
     cv = photo(k, 'cover')
-    page(('<img class="full" src="%s">' % cv if cv else '') + '<div class="ft"><div class="brand">%s</div><div class="t">%s</div><div class="r"></div><div class="s">%s</div><div class="au">%s</div></div>' % (E(BRAND), b['covertitle'].replace('&', '&amp;'), E(b['sub']), AUTHOR), 'cover' + ('' if cv else ' noimg'))
+    page(('<img class="full" src="%s"><div class="fade"></div>' % cv if cv else '') + '<div class="ft"><div class="brand">%s</div><div class="t">%s</div><div class="r"></div><div class="s">%s</div><div class="au">%s</div></div>' % (E(BRAND), b['covertitle'].replace('&', '&amp;'), E(b['sub']), AUTHOR), 'cover' + ('' if cv else ' noimg'))
     page('<div class="copy"><p><b>%s</b><br>%s</p><p>Copyright &copy; 2026 Mark Walker. All rights reserved. No part of this book may be reproduced or shared without written permission, except for brief quotations in reviews.</p><p>Published by Mark Talks Health &middot; marktalkshealth.com</p><h3>A few notes</h3><p>These are treats, made for sharing and for special days. Oven, air fryer and microwave times vary, so use the times as a guide and trust what you see. Take care with hot oil, hot sugar and hot pans.</p><p>If you have a food allergy, check every label. Many recipes contain wheat, milk, eggs, peanuts or tree nuts.</p><p>Brand names in this book are trademarks of their owners. They are used only to describe the ingredients you can buy. This book is not affiliated with, sponsored by or endorsed by any of those companies.</p></div>' % (E(T), E(b['sub'])), 'copyright')
     page('@@TOC@@', 'toc')
     odd()
@@ -139,10 +142,10 @@ def book_html(k):
             nlines = len(r['ings']) + sum(1 for x in r['ings'] if re.match(r'^[A-Z][A-Za-z ]{2,22}:\s', x)) + sum(len(x) // 30 for x in r['ings'])
             long = nlines > 13 or sum(len(s) for s in r['steps']) > 560 or len(r['title']) > 34
             page('''<div class="rec%s"><div class="kick">%s</div><h2>%s</h2>
-<div class="chips"><span>%s</span><span>%s</span></div>
+<div class="chips"><span>%s</span><span>%s</span>%s</div>
 <div class="why">%s</div>
 <div class="cols"><div class="ing"><h4>Ingredients</h4><ul>%s</ul></div><div class="steps"><h4>Method</h4><ol>%s</ol></div></div>
-<div class="tip"><b>Mark's tip</b> %s</div></div>''' % (' long' if long else '', E(c['name']), E(r['title']), E(r['yield']), E(r['time']), E(r['why']), ing_html(r['ings']), ''.join('<li>%s</li>' % E(s) for s in r['steps']), E(r['tip'])), 'recipe')
+<div class="tip"><b>Mark's tip</b> %s</div></div>''' % (' long' if long else '', E(c['name']), E(r['title']), E(r['yield']), E(r['time']), ''.join('<span>%s</span>' % E(x.strip()) for x in r.get('n', '').split('|') if x.strip()), E(r['why']), ing_html(r['ings']), ''.join('<li>%s</li>' % E(s) for s in r['steps']), E(r['tip'])), 'recipe')
     odd()
     toc.append(('ch', 'Recipe Index', len(pages) + 1))
     allr = sorted((r for c in b['chapters'] for r in c['recipes']), key=lambda r: r['title'])
@@ -166,7 +169,7 @@ def book_html(k):
         out.append('<section class="pg %s %s"><div class="safe">%s</div>%s%s</section>' % (side, cls, inner, run, folio))
     return '<!doctype html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (css, ''.join(out)), len(pages)
 
-FILES = {'cookies': 'The-Stuffed-Cookie-and-Brownie-Book', 'pancakes': 'Over-the-Top-Pancakes', 'rolls': 'Cinnamon-Rolls-and-Banana-Bread', 'easy': 'Easy-Viral-Treats', 'cheesy': 'Cheesy-Comfort-Food', 'stuffed': 'Stuffed-Waffles-and-Panini'}
+FILES = {'desserts': 'Over-the-Top-Desserts', 'savory': 'Over-the-Top-Comfort-Food', 'light': 'Weight-Loss-Comfort-Food'}
 
 if __name__ == '__main__':
     os.makedirs(os.path.join(B, 'out'), exist_ok=True)
