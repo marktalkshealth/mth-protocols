@@ -4,7 +4,7 @@ Photos go in photos/<key>/cover.jpg, ch1.jpg.., r01.jpg.. (any of jpg/png/webp).
 import os, re, sys, html, json, base64, glob
 B = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
-ORDER = ['desserts', 'savory', 'light']
+ORDER = ['desserts', 'savory', 'light', 'protein', 'fiber']
 BRAND = "Mark's Kitchen"; AUTHOR = 'Mark Walker'
 
 def parse(path):
@@ -169,7 +169,7 @@ def book_html(k):
         out.append('<section class="pg %s %s"><div class="safe">%s</div>%s%s</section>' % (side, cls, inner, run, folio))
     return '<!doctype html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (css, ''.join(out)), len(pages)
 
-FILES = {'desserts': 'Over-the-Top-Desserts', 'savory': 'Over-the-Top-Comfort-Food', 'light': 'Weight-Loss-Comfort-Food'}
+FILES = {'desserts': 'Over-the-Top-Desserts', 'savory': 'Over-the-Top-Comfort-Food', 'light': 'Weight-Loss-Comfort-Food', 'protein': 'The-High-Protein-Dessert-Book', 'fiber': 'Gut-Friendly-Desserts'}
 
 if __name__ == '__main__':
     os.makedirs(os.path.join(B, 'out'), exist_ok=True)
